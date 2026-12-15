@@ -61,7 +61,7 @@ OrcaToolCommand createInsertMarkdownCommand(OrcaNoteCommandContext context) {
               '- text is required.\n'
               '- Tag syntax: #Tag Name or #Tag Name{"Property":"Value"} after the content, before the line break.\n'
               '- Add tag properties by appending a single-line JSON object immediately after the tag name.\n'
-              '- Date property values must use Unix seconds.\n'
+              '- Date property values must be Unix timestamps in seconds, e.g. #task{"Due":1712707200}. Millisecond timestamps are rejected with an error.\n'
               '- block-ref property values must be arrays of block IDs or alias strings; missing aliases are created automatically.',
         ),
         ToolSectionMetadata(
@@ -79,6 +79,11 @@ OrcaToolCommand createInsertMarkdownCommand(OrcaNoteCommandContext context) {
               '{\n'
               '  "success": false,\n'
               '  "error": "Reference block with ID 401 not found in repository my-repo"\n'
+              '}\n\n'
+              'Rejected date property value:\n'
+              '{\n'
+              '  "success": false,\n'
+              '  "error": "text: \\"task\\" property \\"Due\\" is 1712707200000, which looks like a Unix timestamp in milliseconds. Values must be Unix timestamps in seconds (e.g. 1712707200)."\n'
               '}',
         ),
       ],

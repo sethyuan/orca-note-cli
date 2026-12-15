@@ -43,6 +43,12 @@ OrcaToolCommand createInsertTagsCommand(OrcaNoteCommandContext context) {
               '      "props": {\n'
               '        "Blocks": [601, "Project A", "123"]\n'
               '      }\n'
+              '    },\n'
+              '    {\n'
+              '      "name": "task",\n'
+              '      "props": {\n'
+              '        "Due": 1712707200\n'
+              '      }\n'
               '    }\n'
               '  ]\n'
               '}',
@@ -52,7 +58,7 @@ OrcaToolCommand createInsertTagsCommand(OrcaNoteCommandContext context) {
           body:
               '- Maximum 100 blocks and 100 tags per call.\n'
               '- Tag names must not start with _.\n'
-              '- Date property values must use Unix seconds.\n'
+              '- Date property values must be Unix timestamps in seconds, e.g. "Due": 1712707200. Millisecond timestamps are rejected with an error.\n'
               '- block-ref property values must be arrays of block IDs or alias strings.\n'
               '- If an alias string already exists, the reference targets that alias\'s block.\n'
               '- If an alias string does not exist, Orca Note creates an alias block automatically and uses that block as the target.\n'
@@ -77,6 +83,12 @@ OrcaToolCommand createInsertTagsCommand(OrcaNoteCommandContext context) {
               '  "success": false,\n'
               '  "error": "Validation Failed",\n'
               '  "details": ["tags[0]: Tag name cannot be empty."]\n'
+              '}\n\n'
+              'Rejected date property value:\n'
+              '{\n'
+              '  "success": false,\n'
+              '  "error": "Validation Failed",\n'
+              '  "details": ["tags: \\"task\\" property \\"Due\\" is 1712707200000, which looks like a Unix timestamp in milliseconds. Values must be Unix timestamps in seconds (e.g. 1712707200)."]\n'
               '}',
         ),
       ],

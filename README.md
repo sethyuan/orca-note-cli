@@ -38,6 +38,8 @@ orcanote <tool-name> --repo <repoId> --input '<json object>' [--json]
 - `--input`: JSON object string with the rest of the tool arguments
 - `--json`: print the raw JSON payload instead of formatted text
 
+Every date/time argument is a Unix timestamp in seconds (for example `1712707200`), in every tool. Millisecond timestamps are rejected by Orca Note with an error naming the field; run `parse_datetime` to turn a natural-language date into one. Each tool's help lists where a date is expected (`orcanote help <tool-name>`).
+
 Date/time helper tools do not require `--repo`:
 
 ```sh

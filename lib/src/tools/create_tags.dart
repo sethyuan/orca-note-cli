@@ -65,7 +65,8 @@ OrcaToolCommand createCreateTagsCommand(OrcaNoteCommandContext context) {
               '- datetime\n'
               '- select\n'
               '- multi-select\n'
-              '- block-ref',
+              '- block-ref\n\n'
+              'date, time and datetime property values are Unix timestamps in seconds (e.g. 1712707200), both in insert_tags and in insert_markdown tag JSON.',
         ),
         ToolSectionMetadata(
           title: 'Success output',

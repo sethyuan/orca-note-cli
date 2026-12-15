@@ -38,8 +38,15 @@ OrcaToolCommand createParseDatetimeCommand(OrcaNoteCommandContext context) {
           title: 'Notes',
           body:
               '- text is required.\n'
-              '- referenceTimestamp is optional and must be a Unix timestamp in seconds.\n'
+              '- referenceTimestamp is optional and must be a Unix timestamp in seconds; millisecond timestamps are rejected.\n'
               '- Supports ISO strings, natural language in English, and now for the current local date and time.',
+        ),
+        ToolSectionMetadata(
+          title: 'Date values',
+          body:
+              '- referenceTimestamp is a Unix timestamp in seconds, and so is the returned timestamp.\n'
+              '- Millisecond timestamps are rejected with an error, e.g. "referenceTimestamp is 1778932800000, which looks like a Unix timestamp in milliseconds. Values must be Unix timestamps in seconds (e.g. 1778932800).".\n'
+              '- formattedDatetime is a local date/time string, not a timestamp.',
         ),
         ToolSectionMetadata(
           title: 'Success output',

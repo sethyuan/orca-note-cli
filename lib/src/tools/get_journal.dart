@@ -37,7 +37,7 @@ OrcaToolCommand createGetJournalCommand(OrcaNoteCommandContext context) {
         ToolSectionMetadata(
           title: 'Notes',
           body:
-              '- date is optional and must be a Unix timestamp in seconds.\n'
+              '- date is optional and must be a Unix timestamp in seconds; millisecond timestamps are rejected with an error.\n'
               '- repoId is provided by --repo, not inside --input.',
         ),
         ToolSectionMetadata(
@@ -55,6 +55,11 @@ OrcaToolCommand createGetJournalCommand(OrcaNoteCommandContext context) {
               '{\n'
               '  "success": false,\n'
               '  "error": "Error retrieving journal: ..."\n'
+              '}\n\n'
+              'Rejected date:\n'
+              '{\n'
+              '  "success": false,\n'
+              '  "error": "date is 1712707200000, which looks like a Unix timestamp in milliseconds. Values must be Unix timestamps in seconds (e.g. 1712707200)."\n'
               '}',
         ),
       ],

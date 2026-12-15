@@ -51,8 +51,20 @@ OrcaToolCommand createQueryBlocksCommand(OrcaNoteCommandContext context) {
               '- pageSize: number of items per page. Defaults to 50.\n'
               '- tagName: the tag name used when a sort expression refers to tag properties.\n'
               '- randomSeed: numeric seed for stable random ordering across pages.\n'
-              '- useReferenceDate: when true, relative dates are evaluated against the current page date instead of now.\n'
-              '- referenceDate: explicit Unix timestamp used as the reference for relative dates.',
+              '- referenceDate: explicit Unix timestamp in seconds used as the reference for relative dates.',
+        ),
+        ToolSectionMetadata(
+          title: 'Date values',
+          body:
+              '- Every date value in query_blocks is a Unix timestamp in seconds, e.g. 1712707200.\n'
+              '- Millisecond timestamps are rejected with an error naming the field; divide by 1000 or run parse_datetime first.\n'
+              '- Absolute date spec: {"t": 2, "v": 1712707200}.\n'
+              '- Relative date spec: {"t": 1, "v": -7, "u": "d"} (7 days ago).\n'
+              '- Relative units: s, m, h, d, w, M, y.\n'
+              '- referenceDate is a Unix timestamp in seconds.\n'
+              '- created / modified condition values are a bare Unix timestamp in seconds, or a date spec.\n'
+              '- DateTime tag property condition values are Unix timestamps in seconds.\n'
+              '- Journal range start / end are date specs.',
         ),
         ToolSectionMetadata(
           title: 'Group kinds',
@@ -88,7 +100,8 @@ OrcaToolCommand createQueryBlocksCommand(OrcaNoteCommandContext context) {
               '  ]\n'
               '}\n\n'
               '- selfOnly: when true, only match direct tag references on the block itself.\n'
-              '- Tag property operators: 1=equals, 2=not equals, 3=includes, 4=not includes, 5=has, 6=not has, 7=greater than, 8=less than, 9=greater or equal, 10=less or equal, 11=is null, 12=not null.\n\n'
+              '- Tag property operators: 1=equals, 2=not equals, 3=includes, 4=not includes, 5=has, 6=not has, 7=greater than, 8=less than, 9=greater or equal, 10=less or equal, 11=is null, 12=not null.\n'
+              '- DateTime property values are Unix timestamps in seconds, e.g. {"name": "due", "op": 7, "value": 1712707200}.\n\n'
               'Reference match:\n'
               '{\n'
               '  "kind": 6,\n'
@@ -103,7 +116,7 @@ OrcaToolCommand createQueryBlocksCommand(OrcaNoteCommandContext context) {
               '  "end": {"t": 1, "v": 0, "u": "d"}\n'
               '}\n\n'
               '- Relative spec: {"t": 1, "v": -7, "u": "d"}.\n'
-              '- Absolute spec: {"t": 2, "v": 1712707200000} (UNIX timestamp in milliseconds).\n'
+              '- Absolute spec: {"t": 2, "v": 1712707200} (Unix timestamp in seconds).\n'
               '- Units: s, m, h, d, w, M, y.\n\n'
               'Block property match:\n'
               '{\n'
@@ -114,7 +127,8 @@ OrcaToolCommand createQueryBlocksCommand(OrcaNoteCommandContext context) {
               '}\n\n'
               '- Available predicates: types, hasParent, hasChild, hasTags, hasAliases, backRefs, created, modified.\n'
               '- types uses op 5 for has and 6 for not-has, with value as an array of type names.\n'
-              '- backRefs, created, and modified support op 1, 2, 7, 8, 9, 10.\n\n'
+              '- backRefs, created, and modified support op 1, 2, 7, 8, 9, 10.\n'
+              '- created / modified value is a Unix timestamp in seconds, or a date spec such as {"t": 1, "v": -1, "u": "d"}.\n\n'
               'Task match:\n'
               '{\n'
               '  "kind": 11,\n'
@@ -193,7 +207,7 @@ OrcaToolCommand createQueryBlocksCommand(OrcaNoteCommandContext context) {
               '        {\n'
               '          "kind": 102,\n'
               '          "conditions": [\n'
-              '            {"kind": 3, "start": {"t": 2, "v": 1779206400000}, "end": {"t": 2, "v": 1779206400000}}\n'
+              '            {"kind": 3, "start": {"t": 2, "v": 1779206400}, "end": {"t": 2, "v": 1779206400}}\n'
               '          ]\n'
               '        },\n'
               '        {"kind": 11, "completed": false}\n'
@@ -254,7 +268,8 @@ OrcaToolCommand createQueryBlocksCommand(OrcaNoteCommandContext context) {
               '- The root query shape must live under description.q.\n'
               '- Every condition must have a valid kind.\n'
               '- blockId fields that belong to the query language must be strings, not numbers.\n'
-              '- Relative and absolute dates must use the correct { t, v, u } structure.\n'
+              '- Relative and absolute dates must use the correct { t, v, u } structure, with absolute dates in Unix seconds.\n'
+              '- Millisecond date values are rejected with an error naming the field, e.g. description.q.conditions[0].start.v.\n'
               '- Sorting must be an array of two-item arrays.\n\n'
               'Error example:\n'
               '{\n'
