@@ -50,11 +50,11 @@ Every `core.*` command ID, its arguments and a usage example are documented in t
 files next to this `SKILL.md`, plus a third one with verified page-level workflows. Read them on
 demand — never load them wholesale:
 
-- `Core-Commands.md` (253 lines, 42 commands) — commands that act on the app rather than inside an
+- `Core-Commands.md` — commands that act on the app rather than inside an
   editor: `core.global.*`, theme/UI, sidebar, panel management, navigation (`core.open*`,
   `core.go*`), application, clipboard, assets, index, S3 sync, layout, preview. Small enough to
   read in full.
-- `Core-Editor-Commands.md` (2549 lines, ~85 KB, 175 commands) — everything that manipulates
+- `Core-Editor-Commands.md` — everything that manipulates
   blocks or text, plus a few helpers outside that namespace (`core.duplicateTag`,
   `core.ai.openChatAside`). Far too large to read whole; search it for the exact ID instead:
 
