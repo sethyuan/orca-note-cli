@@ -53,6 +53,7 @@ orcanote get_journal --repo my-repo
 orcanote get_blocks_text --repo my-repo --input '{"blockIds":[12345]}'
 orcanote parse_datetime --input '{"text":"next friday 9am"}'
 orcanote query_blocks --repo my-repo --input '{"description":{"q":{"kind":100,"conditions":[{"kind":8,"text":"deadline"}]}}}' --json
+orcanote search_semantic --repo my-repo --input '{"query":"backup and restore plan","limit":5}' --json
 orcanote invoke_commands --repo my-repo --input '{"commands":[{"id":"core.editor.toggleTaskState","args":[1235]}]}'
 ```
 
@@ -79,6 +80,7 @@ orcanote query_blocks --help
 - `get_journal`
 - `parse_datetime`
 - `query_blocks`
+- `search_semantic`
 - `insert_markdown`
 - `move_blocks`
 - `create_page`
@@ -88,6 +90,8 @@ orcanote query_blocks --help
 - `create_tags`
 - `s3_sync`
 - `invoke_commands`
+
+`search_semantic` finds blocks semantically related to a text: pass a block's text (or a block together with its sub-blocks) to look up similar blocks, or any other text to search in that direction. It needs Orca Note's Insights feature configured and enabled for the repository; until then it answers with `success: false` and a `state` of `unconfigured`, `unconsented` or `rebuild-needed` (see `orcanote help search_semantic`).
 
 ## Orca Note
 

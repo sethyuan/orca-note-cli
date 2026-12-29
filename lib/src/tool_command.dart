@@ -189,6 +189,11 @@ class OrcaToolCommand extends Command<int> {
       return 64;
     } on McpError catch (error) {
       stderr.writeln(error);
+      final hint = metadata.notFoundHint;
+      if (hint != null && error.message.contains('not found')) {
+        stderr.writeln();
+        stderr.writeln(hint);
+      }
       stderr.writeln();
       stderr.writeln(usage);
       return 1;

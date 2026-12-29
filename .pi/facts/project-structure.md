@@ -42,7 +42,8 @@
 - `createToolCommands()` returns `List<OrcaToolCommand>`.
 - Each tool is a factory function in its own file under `lib/src/tools/`.
 - Pattern: `createXxxCommand(OrcaNoteCommandContext) → OrcaToolCommand`
-- Tools currently registered: get_tags_and_pages, get_page, get_blocks_text, get_journal, parse_datetime, query_blocks, insert_markdown, move_blocks, create_page, delete_blocks, insert_tags, remove_tags, create_tags, s3_sync.
+- Tools currently registered: get_tags_and_pages, get_page, get_blocks_text, get_journal, parse_datetime, query_blocks, search_semantic, insert_markdown, move_blocks, create_page, delete_blocks, insert_tags, remove_tags, create_tags, s3_sync, invoke_commands.
+- `ToolMetadata.notFoundHint` (optional): extra line printed when the app answers `Tool <name> not found` (used by `search_semantic`).
 
 ### Command Runner (`lib/src/orca_note_command_runner.dart`)
 - `OrcaNoteCommandRunner` adds `ConfigCommand` and all tool commands from `createToolCommands()`.

@@ -15,6 +15,7 @@ import 'parse_datetime.dart';
 import 'query_blocks.dart';
 import 'remove_tags.dart';
 import 's3_sync.dart';
+import 'search_semantic.dart';
 
 List<OrcaToolCommand> createToolCommands(OrcaNoteCommandContext context) {
   return <OrcaToolCommand>[
@@ -24,6 +25,7 @@ List<OrcaToolCommand> createToolCommands(OrcaNoteCommandContext context) {
     createGetJournalCommand(context),
     createParseDatetimeCommand(context),
     createQueryBlocksCommand(context),
+    createSearchSemanticCommand(context),
     createInsertMarkdownCommand(context),
     createMoveBlocksCommand(context),
     createCreatePageCommand(context),

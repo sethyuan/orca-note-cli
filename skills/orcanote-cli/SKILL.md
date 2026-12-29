@@ -22,6 +22,7 @@ orcanote <tool_name> --repo <repoId> --input '<json object>' --json
 ## Tool Selection
 
 - Inspect repository: `get_tags_and_pages`, `get_journal`, `query_blocks`
+- Semantic search: `search_semantic` — blocks semantically related to a text query, ranked by similarity with a score (`query` can be a block's text, a block and its sub-blocks, or any other text); needs Orca Note's Insights configured and enabled for the repository
 - Read content: `get_blocks_text`, `get_page`
 - Read block JSON (`_repr`, aliases, tags, links, parent/children): `invoke_commands` + `core.ai.getBlocks` — see `Orca-Page-Workflows.md`
 - Write content: `create_page`, `create_tags`, `insert_markdown`
@@ -100,7 +101,8 @@ Turning a doc entry into an `invoke_commands` item:
 ## Troubleshooting
 
 - `HTTP 502` or a connection error while Orca Note is running: a proxy in the environment (`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`) can hijack the call to the local MCP server. Unset them, or set `NO_PROXY=localhost`; the CLI forces a direct connection for loopback addresses, so also check that you are running a current build.
-- `Tool <name> not found`: the running Orca Note app is older than the CLI; update the app.
+- `Tool <name> not found`: the running Orca Note app is older than the CLI; update the app. A tool can also be missing because the app does not support it yet (`search_semantic` needs an Orca Note version with that tool).
+- `search_semantic` answering `success: false` with `state` `unconfigured`, `unconsented` or `rebuild-needed` (exit code 1): the call worked, but Orca Note's Insights feature is not ready for this repository — the user has to configure the embedding model and service in settings and enable the insights index in the Insights tab. `state: "error"` with `kind` / `status` means the embedding request itself failed. A blank `query` answers `success: true` with `state: "empty-query"` and sends no request.
 
 ## Writing Guidelines
 

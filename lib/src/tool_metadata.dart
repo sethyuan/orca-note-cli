@@ -36,6 +36,7 @@ class ToolMetadata {
     required this.requiredFields,
     required this.examples,
     this.sections = const <ToolSectionMetadata>[],
+    this.notFoundHint,
   });
 
   final String name;
@@ -46,6 +47,9 @@ class ToolMetadata {
   final List<String> requiredFields;
   final List<ToolExample> examples;
   final List<ToolSectionMetadata> sections;
+
+  /// Extra explanation printed when the app answers the tool does not exist.
+  final String? notFoundHint;
 
   bool get requiresRepo {
     return fields.any(
