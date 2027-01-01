@@ -45,7 +45,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Dart SDK
         uses: dart-lang/setup-dart@v1
@@ -84,7 +84,7 @@ jobs:
           Compress-Archive -Path "${{ matrix.binary_name }}" -DestinationPath "${{ matrix.package_name }}" -Force
 
       - name: Upload executable artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact_name }}
           path: |
@@ -98,7 +98,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Resolve release tag
         id: release_tag
@@ -113,7 +113,7 @@ jobs:
           echo "tag_name=v${version}" >> "$GITHUB_OUTPUT"
 
       - name: Download build artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: orcanote-*
           path: dist
